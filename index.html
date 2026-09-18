@@ -617,6 +617,103 @@ footer {
     text-transform:uppercase; color:rgba(26,4,8,0.3); text-align:center;
 }
 
+/* ── ORDER FORM ── */
+.modal { max-height:90vh; overflow-y:auto; }
+.form-group { margin-bottom:12px; }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+.form-label {
+    display:block;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.52rem; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(26,4,8,0.4);
+    margin-bottom:5px;
+}
+.form-input {
+    width:100%; padding:10px 13px;
+    border:1.5px solid rgba(155,27,48,0.15);
+    border-radius:9px;
+    font-family:'Barlow',sans-serif; font-size:.9rem; color:var(--ink);
+    background:rgba(155,27,48,0.03);
+    outline:none; transition:border-color .15s;
+    -webkit-appearance:none;
+}
+.form-input:focus { border-color:rgba(155,27,48,0.45); background:#fff; }
+.form-input::placeholder { color:rgba(26,4,8,0.25); }
+textarea.form-input { resize:vertical; min-height:64px; }
+.order-items-list { display:flex; flex-direction:column; gap:8px; margin-bottom:10px; }
+.order-item-row {
+    display:grid; grid-template-columns:1fr auto auto auto; gap:6px; align-items:center;
+}
+.order-item-row select,
+.order-item-row input[type=number] {
+    padding:8px 10px;
+    border:1.5px solid rgba(155,27,48,0.15);
+    border-radius:8px;
+    font-family:'Barlow',sans-serif; font-size:.82rem; color:var(--ink);
+    background:#fff; outline:none; -webkit-appearance:none;
+}
+.order-item-row select:focus,
+.order-item-row input[type=number]:focus { border-color:rgba(155,27,48,0.4); }
+.order-item-row input[type=number] { width:60px; text-align:center; }
+.remove-item-btn {
+    width:28px; height:28px; border-radius:50%; border:none;
+    background:rgba(155,27,48,0.08); color:rgba(155,27,48,0.5);
+    font-size:1rem; line-height:1; cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition:background .15s;
+}
+.remove-item-btn:hover { background:rgba(155,27,48,0.18); }
+.add-item-btn {
+    width:100%; padding:9px;
+    border:1.5px dashed rgba(155,27,48,0.22);
+    border-radius:9px; background:none;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.58rem; font-weight:800; letter-spacing:2px;
+    text-transform:uppercase; color:rgba(155,27,48,0.45);
+    cursor:pointer; transition:all .15s;
+}
+.add-item-btn:hover { border-color:rgba(155,27,48,0.5); color:var(--p7621); background:rgba(155,27,48,0.04); }
+.submit-btn {
+    width:100%; margin-top:16px; padding:14px;
+    background:var(--p7621); color:#fff;
+    border:none; border-radius:10px;
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.65rem; font-weight:800; letter-spacing:3px;
+    text-transform:uppercase; cursor:pointer;
+    transition:background .15s, transform .15s;
+}
+.submit-btn:hover { background:var(--p7621-dark); transform:translateY(-1px); }
+.contact-alt-label {
+    font-family:'Barlow Condensed',sans-serif;
+    font-size:.52rem; font-weight:800; letter-spacing:2.5px;
+    text-transform:uppercase; color:rgba(26,4,8,0.28);
+    text-align:center; margin-bottom:4px;
+}
+
+/* ── MOBILE NAV SCROLL ── */
+@media (max-width:599px) {
+    .filter-pills, .format-pills {
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        -webkit-overflow-scrolling:touch;
+        scrollbar-width:none;
+        padding-bottom:2px;
+    }
+    .filter-pills::-webkit-scrollbar,
+    .format-pills::-webkit-scrollbar { display:none; }
+    .pill, .fpill { flex-shrink:0; }
+
+    /* Modal slides up from bottom */
+    .modal-backdrop { align-items:flex-end; padding:0; }
+    .modal {
+        border-radius:20px 20px 0 0;
+        max-height:88vh;
+        padding:28px 20px 36px;
+    }
+    .form-row { grid-template-columns:1fr; gap:0; }
+    .order-item-row { grid-template-columns:1fr auto auto auto; }
+}
+
 /* ── PRINT ── */
 @media print {
     body { background:#fff !important; color:#000; padding:0; }
@@ -1096,6 +1193,43 @@ footer {
         <img src="https://i.ibb.co/k2MvSr2v/FYRE-ICON-LOGO.png" alt="FYRE" class="modal-icon">
         <h2>Place an Order</h2>
         <div class="modal-sub">Licensed Retailers Only</div>
+
+        <form id="order-form">
+            <div class="form-group">
+                <label class="form-label" for="f-business">Business / Store Name <span style="color:var(--p7621);">*</span></label>
+                <input class="form-input" type="text" id="f-business" placeholder="Your store name" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="f-name">Your Name <span style="color:var(--p7621);">*</span></label>
+                <input class="form-input" type="text" id="f-name" placeholder="Contact name" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="f-ocm">OCM License Number <span style="color:var(--p7621);">*</span></label>
+                <input class="form-input" type="text" id="f-ocm" placeholder="OCM-XXXXXXXX" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label class="form-label" for="f-phone">Phone</label>
+                    <input class="form-input" type="tel" id="f-phone" placeholder="(000) 000-0000">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="f-email">Email</label>
+                    <input class="form-input" type="email" id="f-email" placeholder="you@store.com">
+                </div>
+            </div>
+            <p id="contact-err" style="display:none;font-family:'Barlow Condensed',sans-serif;font-size:.55rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#c0392b;margin:-6px 0 10px;">⚠️ Please provide a phone number or email</p>
+            <div class="form-label" style="margin-bottom:6px;">Order Items</div>
+            <div class="order-items-list" id="order-items-list"></div>
+            <button type="button" class="add-item-btn" id="add-item-btn">+ Add Item</button>
+            <div class="form-group" style="margin-top:14px;">
+                <label class="form-label" for="f-notes">Notes</label>
+                <textarea class="form-input" id="f-notes" placeholder="Delivery preferences, special requests…"></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Order</button>
+        </form>
+
+        <div class="modal-divider" style="margin-top:20px;"></div>
+        <div class="contact-alt-label">Or reach us directly</div>
         <div class="contact-row">
             <div class="contact-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#9B1B30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1104,7 +1238,6 @@ footer {
             </div>
             <div>
                 <div class="contact-label">Call or Text</div>
-                <!-- UPDATE PHONE NUMBER BELOW -->
                 <a class="contact-val" href="tel:+19297584565">(929) 758-4565</a>
             </div>
         </div>
@@ -1117,11 +1250,9 @@ footer {
             </div>
             <div>
                 <div class="contact-label">Email</div>
-                <!-- UPDATE EMAIL BELOW -->
                 <a class="contact-val" href="mailto:cv@farm2hand.com">cv@farm2hand.com</a>
             </div>
         </div>
-        <div class="modal-divider"></div>
         <div class="modal-note">Must provide valid retail license at time of order</div>
     </div>
 </div>
@@ -1208,8 +1339,195 @@ function toggleDetails(btn) {
 }
 
 /* ── ORDER MODAL ── */
+function getAvailableProducts() {
+    const products = [];
+    document.querySelectorAll('#available-grid .card:not(.is-sold)').forEach(card => {
+        const name = card.querySelector('.name')?.textContent.trim();
+        if (!name) return;
+        const formats = [];
+        card.querySelectorAll('.tier:not(.tier-sold):not(.tier-soon)').forEach(tier => {
+            const fmt  = tier.querySelector('.t-name')?.textContent.trim();
+            const price = tier.querySelector('.t-price')?.textContent.trim();
+            if (fmt && price && price !== '—') formats.push({ fmt, price });
+        });
+        if (formats.length) products.push({ name, formats });
+    });
+    return products;
+}
+
+function buildItemRow(products) {
+    const row = document.createElement('div');
+    row.className = 'order-item-row';
+
+    const strainSel = document.createElement('select');
+    strainSel.className = 'form-input';
+    strainSel.style.fontSize = '.82rem';
+    products.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p.name;
+        opt.textContent = p.name;
+        strainSel.appendChild(opt);
+    });
+
+    const fmtSel = document.createElement('select');
+    fmtSel.className = 'form-input';
+    fmtSel.style.fontSize = '.82rem';
+
+    function updateFmtOptions() {
+        fmtSel.innerHTML = '';
+        const chosen = products.find(p => p.name === strainSel.value);
+        if (chosen) chosen.formats.forEach(f => {
+            const opt = document.createElement('option');
+            opt.value = f.fmt;
+            opt.textContent = `${f.fmt} — ${f.price}`;
+            fmtSel.appendChild(opt);
+        });
+    }
+    strainSel.addEventListener('change', updateFmtOptions);
+    updateFmtOptions();
+
+    function getCaseSize(fmtName) {
+        if (/3\.5g/i.test(fmtName)) return 32;
+        if (/5.?pack/i.test(fmtName)) return 20;
+        if (/1g/i.test(fmtName)) return 50;
+        return null;
+    }
+
+    const qtyWrap = document.createElement('div');
+    qtyWrap.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:2px;';
+
+    const qtyInput = document.createElement('input');
+    qtyInput.type = 'number';
+    qtyInput.min  = '1';
+    qtyInput.value = '1';
+    qtyInput.className = 'form-input';
+    qtyInput.style.cssText = 'width:56px;text-align:center;padding:8px 4px;';
+
+    const caseHint = document.createElement('span');
+    caseHint.style.cssText = 'font-family:\'Barlow Condensed\',sans-serif;font-size:.46rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(155,27,48,0.5);white-space:nowrap;';
+
+    function updateCaseHint() {
+        const cs = getCaseSize(fmtSel.value);
+        caseHint.textContent = cs ? `case of ${cs}` : '';
+    }
+    fmtSel.addEventListener('change', updateCaseHint);
+    updateCaseHint();
+
+    qtyWrap.append(qtyInput, caseHint);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-item-btn';
+    removeBtn.innerHTML = '&times;';
+    removeBtn.addEventListener('click', () => row.remove());
+
+    row.append(strainSel, fmtSel, qtyWrap, removeBtn);
+    return row;
+}
+
+function initOrderForm() {
+    const products = getAvailableProducts();
+    const list = document.getElementById('order-items-list');
+    list.innerHTML = '';
+    list.appendChild(buildItemRow(products));
+
+    document.getElementById('add-item-btn').onclick = () => {
+        list.appendChild(buildItemRow(products));
+    };
+
+    document.getElementById('order-form').onsubmit = function(e) {
+        e.preventDefault();
+        const business = document.getElementById('f-business').value.trim();
+        const name     = document.getElementById('f-name').value.trim();
+        const phone    = document.getElementById('f-phone').value.trim();
+        const email    = document.getElementById('f-email').value.trim();
+        const ocm      = document.getElementById('f-ocm').value.trim();
+        const notes    = document.getElementById('f-notes').value.trim();
+
+        /* require at least one contact method */
+        const contactErr = document.getElementById('contact-err');
+        if (!phone && !email) {
+            contactErr.style.display = 'block';
+            document.getElementById('f-phone').focus();
+            return;
+        }
+        contactErr.style.display = 'none';
+
+        const caseSizes = { '3.5g': 32, '1g Roll': 50, '1g Pre-Roll': 50, '5-Pack': 20 };
+        function cs(fmt) {
+            if (/3\.5g/i.test(fmt)) return 32;
+            if (/5.?pack/i.test(fmt)) return 20;
+            if (/1g/i.test(fmt)) return 50;
+            return null;
+        }
+
+        let orderLines = '';
+        document.querySelectorAll('#order-items-list .order-item-row').forEach(row => {
+            const selects  = row.querySelectorAll('select');
+            const qty      = parseInt(row.querySelector('input[type=number]').value) || 1;
+            const fmt      = selects[1].value;
+            const caseSize = cs(fmt);
+            const units    = caseSize ? ` (${qty * caseSize} units)` : '';
+            orderLines += `  • ${selects[0].value} — ${fmt} × ${qty} case${qty > 1 ? 's' : ''}${units}\n`;
+        });
+
+        const submitBtn = this.querySelector('.submit-btn');
+        submitBtn.textContent = 'Sending…';
+        submitBtn.disabled = true;
+
+        fetch('https://formspree.io/f/maenygyj', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+                Business:      business,
+                Contact:       name,
+                Phone:         phone || '—',
+                Email:         email || '—',
+                'OCM License': ocm,
+                Order:         orderLines,
+                Notes:         notes || '—'
+            })
+        })
+        .then(r => r.json())
+        .then(data => {
+            if (data.ok) {
+                document.getElementById('order-form').innerHTML = `
+                    <div style="text-align:center;padding:28px 0 12px;">
+                        <div style="font-size:3rem;margin-bottom:14px;">🔥</div>
+                        <div style="font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--ink);margin-bottom:6px;">Order Received!</div>
+                        <div style="font-family:'Barlow Condensed',sans-serif;font-size:.58rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--p7621);margin-bottom:18px;">Welcome to the Fyre Family</div>
+                        <p style="font-size:.88rem;color:rgba(26,4,8,0.52);line-height:1.7;margin-bottom:10px;">Thank you for your order, <strong>${name}</strong>. We're grateful to have <strong>${business}</strong> as part of the Fyre family — we'll be in touch shortly to confirm your order.</p>
+                        <p style="font-family:'Barlow Condensed',sans-serif;font-size:.54rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(26,4,8,0.28);">Questions? Call (929) 758-4565</p>
+                    </div>`;
+            } else {
+                submitBtn.textContent = 'Send Order';
+                submitBtn.disabled = false;
+                document.getElementById('order-form').insertAdjacentHTML('beforeend',
+                    `<div id="form-error" style="margin-top:10px;text-align:center;">
+                        <span style="font-size:1.4rem;">⚠️</span>
+                        <p style="font-family:'Barlow Condensed',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#c0392b;margin-top:4px;">Something went wrong — please try again or call (929) 758-4565</p>
+                    </div>`
+                );
+            }
+        })
+        .catch(() => {
+            submitBtn.textContent = 'Send Order';
+            submitBtn.disabled = false;
+            const prev = document.getElementById('form-error');
+            if (prev) prev.remove();
+            document.getElementById('order-form').insertAdjacentHTML('beforeend',
+                `<div id="form-error" style="margin-top:10px;text-align:center;">
+                    <span style="font-size:1.4rem;">⚠️</span>
+                    <p style="font-family:'Barlow Condensed',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#c0392b;margin-top:4px;">Network error — please check your connection or call (929) 758-4565</p>
+                </div>`
+            );
+        });
+    };
+}
+
 document.getElementById('order-fab-btn').addEventListener('click', e => {
     e.preventDefault();
+    initOrderForm();
     document.getElementById('order-modal').classList.add('open');
 });
 document.getElementById('modal-close').addEventListener('click', () => {
