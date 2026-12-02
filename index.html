@@ -814,7 +814,7 @@ textarea.form-input { resize:vertical; min-height:64px; }
         <p class="desc">Sweet tropical fruit and creamy gelato flavors. Balanced euphoric effects built for any session.</p>
         <div class="pricing">
             <div class="tier"><span class="t-name">3.5g</span><span class="t-price">$17.50</span><span class="t-case">Case 32</span></div>
-            <div class="tier"><span class="t-name">1g Roll</span><span class="t-price">$6</span><span class="t-case">Case 50</span></div>
+            <div class="tier tier-sold"><span class="t-name">1g Roll</span><span class="t-price">$6</span><span class="t-case">Sold Out</span></div>
             <div class="tier"><span class="t-name">5-Pack</span><span class="t-price">$15</span><span class="t-case">Case 20</span></div>
         </div>
         <button class="expand-btn" onclick="toggleDetails(this)">
@@ -870,41 +870,6 @@ textarea.form-input { resize:vertical; min-height:64px; }
         </div>
     </div>
 
-    <!-- PURPLE HAZE -->
-    <div class="card" data-type="sativa">
-        <div class="type-bar"></div>
-        <div class="card-top">
-            <h3 class="name">Purple Haze</h3>
-            <span class="badge b-sativa">Sativa</span>
-        </div>
-        <span class="lineage">Thai × Haze</span>
-        <div class="card-meta">
-            <span class="thc-badge">THC 27.13%</span>
-            <span class="thc-badge">Total Cannabinoids 32.15%</span>
-            <div class="terp-chips">
-                <span class="terp">Terpinolene</span>
-                <span class="terp">Ocimene</span>
-                <span class="terp">Myrcene</span>
-            </div>
-        </div>
-        <p class="desc">Floral haze aromas with a timeless cerebral experience. A classic lineage done right.</p>
-        <div class="pricing one">
-            <div class="tier tier-sold"><span class="t-name">3.5g Flower</span><span class="t-price">$17.50</span><span class="t-case">Sold Out</span></div>
-        </div>
-        <button class="expand-btn" onclick="toggleDetails(this)">
-            Details <span class="chevron">&#8964;</span>
-        </button>
-        <div class="card-details">
-            <div class="effects-label">Effects</div>
-            <div class="effects-list">
-                <span class="effect">Cerebral</span>
-                <span class="effect">Dreamy</span>
-                <span class="effect">Inspired</span>
-                <span class="effect">Uplifted</span>
-            </div>
-            <div class="coa-note">COA available on request</div>
-        </div>
-    </div>
 
     <!-- SUGARED HAZE -->
     <div class="card" data-type="sativa">
@@ -1024,30 +989,6 @@ textarea.form-input { resize:vertical; min-height:64px; }
         </div>
     </div>
 
-    <!-- JELLY DONUT -->
-    <div class="card" data-type="indica">
-        <div class="type-bar"></div>
-        <div class="card-top">
-            <h3 class="name">Jelly Donut</h3>
-            <span class="badge b-indica">Indica</span>
-        </div>
-        <span class="lineage">Purple Punch × French Toast</span>
-        <div class="card-meta">
-            <span class="thc-badge">THC TBA</span>
-        </div>
-        <p class="desc">Sweet berry and doughy dessert aromas with a heavy, relaxing body effect. A certified crowd-pleaser.</p>
-        <div class="pricing one">
-            <div class="tier tier-sold"><span class="t-name">3.5g Flower</span><span class="t-price">$17.50</span><span class="t-case">Sold Out</span></div>
-        </div>
-        <button class="expand-btn" onclick="toggleDetails(this)">Details <span class="chevron">&#8964;</span></button>
-        <div class="card-details">
-            <div class="effects-label">Effects</div>
-            <div class="effects-list">
-                <span class="effect">Relaxed</span><span class="effect">Sleepy</span><span class="effect">Happy</span><span class="effect">Body High</span>
-            </div>
-            <div class="coa-note">COA available on request</div>
-        </div>
-    </div>
 
     <!-- APPLES & BANANAS -->
     <div class="card" data-type="hybrid">
@@ -1063,7 +1004,7 @@ textarea.form-input { resize:vertical; min-height:64px; }
         <p class="desc">A rare quad-cross with sweet fruit-forward aromas and deeply relaxing effects. Highly sought after.</p>
         <div class="pricing two">
             <div class="tier"><span class="t-name">3.5g</span><span class="t-price">$17.50</span><span class="t-case">Case 32</span></div>
-            <div class="tier"><span class="t-name">1g Roll</span><span class="t-price">$6</span><span class="t-case">Case 50</span></div>
+            <div class="tier tier-sold"><span class="t-name">1g Roll</span><span class="t-price">$6</span><span class="t-case">Sold Out</span></div>
         </div>
         <button class="expand-btn" onclick="toggleDetails(this)">Details <span class="chevron">&#8964;</span></button>
         <div class="card-details">
@@ -1107,6 +1048,28 @@ textarea.form-input { resize:vertical; min-height:64px; }
 ══════════════════════════════════ -->
 <div class="sec" id="sold"><strong>Sold Out</strong></div>
 <div class="grid">
+
+    <!-- PURPLE HAZE -->
+    <div class="card is-sold" data-type="sold">
+        <div class="type-bar"></div>
+        <div class="card-top"><h3 class="name">Purple Haze</h3><span class="badge b-sold">Sold Out</span></div>
+        <span class="lineage">Thai × Haze</span>
+        <p class="desc">Floral haze aromas with a timeless cerebral experience. A classic lineage done right.</p>
+        <div class="pricing one">
+            <div class="tier"><span class="t-name">3.5g Flower</span><span class="t-price">—</span><span class="t-case">Out</span></div>
+        </div>
+    </div>
+
+    <!-- JELLY DONUT -->
+    <div class="card is-sold" data-type="sold">
+        <div class="type-bar"></div>
+        <div class="card-top"><h3 class="name">Jelly Donut</h3><span class="badge b-sold">Sold Out</span></div>
+        <span class="lineage">Purple Punch × French Toast</span>
+        <p class="desc">Sweet berry and doughy dessert aromas with a heavy, relaxing body effect. A certified crowd-pleaser.</p>
+        <div class="pricing one">
+            <div class="tier"><span class="t-name">3.5g Flower</span><span class="t-price">—</span><span class="t-case">Out</span></div>
+        </div>
+    </div>
 
     <div class="card is-sold" data-type="sold">
         <div class="type-bar"></div>
